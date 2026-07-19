@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bwtdnqceva6t"]
+
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://assets/icon.svg" id="1_icon"]
+[ext_resource type="Script" uid="uid://dei71bmsyedqt" path="res://scripts/Enemy.cs" id="2_enemy"]
+[ext_resource type="Script" path="res://scripts/AttackWarning2D.cs" id="3_warning"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(90, 90)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1297100753 groups=["enemies"]]
+script = ExtResource("2_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1818711727]
+modulate = Color(1, 0.35, 0.35, 1)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=813379321]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AttackWarning" type="Node2D" parent="."]
+script = ExtResource("3_warning")
+z_index = -1

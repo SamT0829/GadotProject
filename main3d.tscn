@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://36t3nmmjui2x"]
+
+[ext_resource type="Script" path="res://Player3D.cs" id="1_player"]
+[ext_resource type="PackedScene" path="res://enemy3d.tscn" id="2_enemy"]
+[ext_resource type="Script" path="res://Hud.cs" id="3_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+
+[sub_resource type="BoxMesh" id="MeshFloor"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="MatFloor"]
+albedo_color = Color(0.45, 0.5, 0.55, 1)
+
+[sub_resource type="BoxShape3D" id="ShapeFloor"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxMesh" id="MeshWallNS"]
+size = Vector3(20, 1.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="MatWall"]
+albedo_color = Color(0.3, 0.33, 0.4, 1)
+
+[sub_resource type="BoxShape3D" id="ShapeWallNS"]
+size = Vector3(20, 1.5, 0.5)
+
+[sub_resource type="BoxMesh" id="MeshWallEW"]
+size = Vector3(0.5, 1.5, 20)
+
+[sub_resource type="BoxShape3D" id="ShapeWallEW"]
+size = Vector3(0.5, 1.5, 20)
+
+[sub_resource type="CapsuleMesh" id="MeshPlayer"]
+
+[sub_resource type="StandardMaterial3D" id="MatPlayer"]
+albedo_color = Color(0.3, 0.55, 0.95, 1)
+
+[sub_resource type="CapsuleShape3D" id="ShapePlayer"]
+
+[sub_resource type="BoxMesh" id="MeshSword"]
+size = Vector3(0.15, 0.15, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="MatSword"]
+albedo_color = Color(0.9, 0.92, 0.95, 1)
+
+[sub_resource type="BoxShape3D" id="ShapeSword"]
+size = Vector3(0.5, 0.5, 1.4)
+
+[node name="Main3D" type="Node3D" unique_id=380073700]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1264415215]
+environment = SubResource("Env_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=157431280]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=65982070]
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=1485783056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("MeshFloor")
+surface_material_override/0 = SubResource("MatFloor")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor" unique_id=2077548455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ShapeFloor")
+
+[node name="WallN" type="StaticBody3D" parent="." unique_id=122589489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -10)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallN" unique_id=1326804829]
+mesh = SubResource("MeshWallNS")
+surface_material_override/0 = SubResource("MatWall")
+
+[node name="Shape" type="CollisionShape3D" parent="WallN" unique_id=329787230]
+shape = SubResource("ShapeWallNS")
+
+[node name="WallS" type="StaticBody3D" parent="." unique_id=1929847788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 10)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallS" unique_id=855279951]
+mesh = SubResource("MeshWallNS")
+surface_material_override/0 = SubResource("MatWall")
+
+[node name="Shape" type="CollisionShape3D" parent="WallS" unique_id=1298428326]
+shape = SubResource("ShapeWallNS")
+
+[node name="WallE" type="StaticBody3D" parent="." unique_id=140032224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallE" unique_id=31597275]
+mesh = SubResource("MeshWallEW")
+surface_material_override/0 = SubResource("MatWall")
+
+[node name="Shape" type="CollisionShape3D" parent="WallE" unique_id=1929055704]
+shape = SubResource("ShapeWallEW")
+
+[node name="WallW" type="StaticBody3D" parent="." unique_id=391736252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallW" unique_id=1033870926]
+mesh = SubResource("MeshWallEW")
+surface_material_override/0 = SubResource("MatWall")
+
+[node name="Shape" type="CollisionShape3D" parent="WallW" unique_id=2002044577]
+shape = SubResource("ShapeWallEW")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1718591684 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_player")
+Speed = null
+MaxHealth = null
+SwordDamage = null
+SwingDuration = null
+SwingArcDegrees = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=918947500]
+mesh = SubResource("MeshPlayer")
+surface_material_override/0 = SubResource("MatPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1435080520]
+shape = SubResource("ShapePlayer")
+
+[node name="SwordPivot" type="Node3D" parent="Player" unique_id=770372779]
+
+[node name="Sword" type="MeshInstance3D" parent="Player/SwordPivot" unique_id=1787191704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+mesh = SubResource("MeshSword")
+surface_material_override/0 = SubResource("MatSword")
+
+[node name="Hitbox" type="Area3D" parent="Player/SwordPivot" unique_id=199346388]
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/SwordPivot/Hitbox" unique_id=1494812402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+shape = SubResource("ShapeSword")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1982218424]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 10, 8)
+
+[node name="Enemy1" parent="." unique_id=1932127727 instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, -5)
+Speed = null
+Health = null
+TouchDamage = null
+
+[node name="Enemy2" parent="." unique_id=1697961625 instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 6)
+Speed = null
+Health = null
+TouchDamage = null
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1369546524]
+script = ExtResource("3_hud")
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=2008956959]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 270.0
+offset_bottom = 46.0
+value = 100.0
+show_percentage = false

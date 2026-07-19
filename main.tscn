@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://bc1f5skhr05mg"]
+
+[ext_resource type="Texture2D" path="res://icon.svg" id="1_icon"]
+[ext_resource type="Script" path="res://Player.cs" id="2_player"]
+[ext_resource type="PackedScene" path="res://enemy.tscn" id="3_enemy"]
+[ext_resource type="Script" path="res://Hud.cs" id="4_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wallh"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wallv"]
+size = Vector2(20, 648)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(120, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sword"]
+size = Vector2(52, 26)
+
+[node name="Main" type="Node2D" unique_id=32870657]
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=2078232555]
+
+[node name="TopShape" type="CollisionShape2D" parent="Walls" unique_id=738803792]
+position = Vector2(576, 10)
+shape = SubResource("RectangleShape2D_wallh")
+
+[node name="TopVisual" type="Polygon2D" parent="Walls" unique_id=398336721]
+position = Vector2(576, 10)
+color = Color(0.25, 0.27, 0.32, 1)
+polygon = PackedVector2Array(-576, -10, 576, -10, 576, 10, -576, 10)
+
+[node name="BottomShape" type="CollisionShape2D" parent="Walls" unique_id=449113491]
+position = Vector2(576, 638)
+shape = SubResource("RectangleShape2D_wallh")
+
+[node name="BottomVisual" type="Polygon2D" parent="Walls" unique_id=1690457874]
+position = Vector2(576, 638)
+color = Color(0.25, 0.27, 0.32, 1)
+polygon = PackedVector2Array(-576, -10, 576, -10, 576, 10, -576, 10)
+
+[node name="LeftShape" type="CollisionShape2D" parent="Walls" unique_id=1997269117]
+position = Vector2(10, 324)
+shape = SubResource("RectangleShape2D_wallv")
+
+[node name="LeftVisual" type="Polygon2D" parent="Walls" unique_id=170647861]
+position = Vector2(10, 324)
+color = Color(0.25, 0.27, 0.32, 1)
+polygon = PackedVector2Array(-10, -324, 10, -324, 10, 324, -10, 324)
+
+[node name="RightShape" type="CollisionShape2D" parent="Walls" unique_id=351563099]
+position = Vector2(1142, 324)
+shape = SubResource("RectangleShape2D_wallv")
+
+[node name="RightVisual" type="Polygon2D" parent="Walls" unique_id=2065838055]
+position = Vector2(1142, 324)
+color = Color(0.25, 0.27, 0.32, 1)
+polygon = PackedVector2Array(-10, -324, 10, -324, 10, 324, -10, 324)
+
+[node name="Block1Shape" type="CollisionShape2D" parent="Walls" unique_id=516530428]
+position = Vector2(300, 200)
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Block1Visual" type="Polygon2D" parent="Walls" unique_id=529023657]
+position = Vector2(300, 200)
+color = Color(0.32, 0.35, 0.42, 1)
+polygon = PackedVector2Array(-60, -60, 60, -60, 60, 60, -60, 60)
+
+[node name="Block2Shape" type="CollisionShape2D" parent="Walls" unique_id=723105436]
+position = Vector2(850, 450)
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Block2Visual" type="Polygon2D" parent="Walls" unique_id=221803474]
+position = Vector2(850, 450)
+color = Color(0.32, 0.35, 0.42, 1)
+polygon = PackedVector2Array(-60, -60, 60, -60, 60, 60, -60, 60)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1134743383 groups=["player"]]
+position = Vector2(576, 324)
+script = ExtResource("2_player")
+Speed = null
+MaxHealth = null
+SwordDamage = null
+SwingDuration = null
+SwingArcDegrees = null
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=804912536]
+texture = ExtResource("1_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2009589382]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="SwordPivot" type="Node2D" parent="Player" unique_id=1711326312]
+
+[node name="Sword" type="Polygon2D" parent="Player/SwordPivot" unique_id=932287005]
+color = Color(0.85, 0.88, 0.95, 1)
+polygon = PackedVector2Array(20, -6, 70, -6, 70, 6, 20, 6)
+
+[node name="Hitbox" type="Area2D" parent="Player/SwordPivot" unique_id=604791623]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/SwordPivot/Hitbox" unique_id=1623384906]
+position = Vector2(45, 0)
+shape = SubResource("RectangleShape2D_sword")
+
+[node name="Enemy1" parent="." unique_id=1846860319 instance=ExtResource("3_enemy")]
+position = Vector2(900, 150)
+Speed = null
+Health = null
+TouchDamage = null
+
+[node name="Enemy2" parent="." unique_id=649155026 instance=ExtResource("3_enemy")]
+position = Vector2(250, 500)
+Speed = null
+Health = null
+TouchDamage = null
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=746570138]
+script = ExtResource("4_hud")
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=572701456]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 270.0
+offset_bottom = 46.0
+value = 100.0
+show_percentage = false

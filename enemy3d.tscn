@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bk8ymj1y4ecgv"]
+
+[ext_resource type="Script" path="res://Enemy3D.cs" id="1_enemy"]
+
+[sub_resource type="CapsuleMesh" id="MeshEnemy"]
+
+[sub_resource type="StandardMaterial3D" id="MatEnemy"]
+albedo_color = Color(0.9, 0.3, 0.3, 1)
+
+[sub_resource type="CapsuleShape3D" id="ShapeEnemy"]
+
+[sub_resource type="SphereShape3D" id="ShapeDamage"]
+radius = 1.0
+
+[node name="Enemy3D" type="CharacterBody3D" unique_id=1945541724 groups=["enemies"]]
+script = ExtResource("1_enemy")
+Speed = null
+Health = null
+TouchDamage = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1099474154]
+mesh = SubResource("MeshEnemy")
+surface_material_override/0 = SubResource("MatEnemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1867830294]
+shape = SubResource("ShapeEnemy")
+
+[node name="DamageArea" type="Area3D" parent="." unique_id=209001263]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageArea" unique_id=1426639241]
+shape = SubResource("ShapeDamage")
