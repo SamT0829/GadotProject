@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/Enemy3D.cs" id="1_enemy"]
 
@@ -23,6 +23,14 @@ transparency = 1
 shading_mode = 0
 albedo_color = Color(1, 0.1, 0.1, 0.4)
 
+[sub_resource type="BoxMesh" id="MeshWarningRect"]
+size = Vector3(1.6, 0.05, 3.5)
+
+[sub_resource type="StandardMaterial3D" id="MatWarningRect"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.55, 0, 0.4)
+
 [node name="Enemy3D" type="CharacterBody3D" groups=["enemies"]]
 script = ExtResource("1_enemy")
 
@@ -37,4 +45,10 @@ shape = SubResource("ShapeEnemy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.98, 0)
 mesh = SubResource("MeshWarning")
 surface_material_override/0 = SubResource("MatWarning")
+visible = false
+
+[node name="AttackWarningRect" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.98, 0)
+mesh = SubResource("MeshWarningRect")
+surface_material_override/0 = SubResource("MatWarningRect")
 visible = false
